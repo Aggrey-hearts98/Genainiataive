@@ -8,6 +8,54 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style id="aanlabs-brand-theme">
+    :root {
+      --aanlabs-navy: #102F3D;
+      --aanlabs-green: #18B58A;
+      --aanlabs-blue: #078FE8;
+      --aanlabs-cyan: #10B9D5;
+      --aanlabs-white: #FFFFFF;
+    }
+    body { color: var(--aanlabs-white); }
+    header, #header, .navbar, footer {
+      background: var(--aanlabs-navy) !important;
+    }
+    .logo-text h1, h1, h2, h3, h4 {
+      color: var(--aanlabs-white);
+    }
+    .logo-text h1 span, .logo-tagline, .nav-links a:hover,
+    .program-card i, .collab-card i, .socials a:hover {
+      color: var(--aanlabs-green) !important;
+    }
+    a, .btn, button {
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .btn, button.btn {
+      background: var(--aanlabs-blue) !important;
+      border-color: var(--aanlabs-blue) !important;
+      color: var(--aanlabs-white) !important;
+    }
+    .btn:hover, button.btn:hover {
+      background: var(--aanlabs-green) !important;
+      border-color: var(--aanlabs-green) !important;
+      color: var(--aanlabs-navy) !important;
+    }
+    .nav-links a, .socials a { color: var(--aanlabs-white); }
+    .nav-links a:hover, a:hover { color: var(--aanlabs-green); }
+    .program-card, .mission, .vision, .resource-card, .collab-card {
+      border-color: rgba(7, 143, 232, .35) !important;
+    }
+    .hero, .about, .programs, .partners, .resources, .team, .collaborate {
+      --accent-color: var(--aanlabs-green);
+    }
+    .section-header p, .collab-intro { color: rgba(255,255,255,.85); }
+    input:focus, select:focus, textarea:focus {
+      outline-color: var(--aanlabs-green);
+      border-color: var(--aanlabs-green);
+    }
+  </style>
+
 </head>
 
 <body>
@@ -16,9 +64,9 @@
   <header id="header">
     <nav class="navbar">
       <a href="#" class="logo">
-        <img src="images/aanlabs1.png" alt="AANLABS Logo" class="logo-img">
+        <img src="images/aanlabs.png" alt="AANLABS Logo" class="logo-img">
         <div class="logo-text">
-          <h1>AANLABS</h1>
+          <h1><span>AAN</span>LABS</h1>
           <p class="logo-tagline">Open-Source • Bioinformatics • AI • Public Health</p>
         </div>
       </a>
@@ -153,7 +201,7 @@
       <p>
         Access our complete collection of bioinformatics pipelines, AI models for disease prediction, metagenomics workflows, and public health dashboards.
       </p>
-      <a href="https://github.com/aanlabs" target="_blank" class="btn">Visit Our GitHub Repository</a>
+      <a href="https://aanlabs.org" target="_blank" class="btn">Visit AANLABS Website</a>
     </div>
   </section>
 
@@ -321,7 +369,7 @@
     <div class="socials">
       <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
       <a href="#" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="https://github.com/genainitiative" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <a href="https://aanlabs.org" target="_blank"><i class="fa-brands fa-github"></i></a>
     </div>
   </footer>
 
@@ -346,12 +394,12 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
-  // Simulate submission (replace with backend later)
+  // Simulate submission
   status.textContent = "Submitting...";
   status.style.color = "#0f2c3d";
 
   setTimeout(() => {
-    status.textContent = "✅ Collaboration request submitted successfully!";
+    status.textContent = " Collaboration request submitted successfully!";
     status.style.color = "green";
     form.reset();
   }, 1500);
