@@ -1,60 +1,54 @@
-# AANLABS
+# AANLABS — open science, infinite possibility
 
-A responsive, multi-page institutional website for open science, bioinformatics, AI, and public health. Built with semantic HTML, locally hosted assets, CSS, vanilla JavaScript, Express, and SQLite.
+A complete multi-page website built with **HTML, CSS, and vanilla browser JavaScript**. No Node.js, npm, node_modules, JavaScript frameworks, build step, backend, or database is required.
 
-## Run locally
+## Open the website
 
-Requires Node.js 20 or newer.
+Double-click `index.html` in a modern browser. Navigation, scientific visualizations, local site search, resource filters, and the email-draft form work directly from local files.
 
-```sh
-npm install
-npm start
-```
-
-Open http://localhost:3000. `npm start` rebuilds the website before starting the server. Set `PORT` to use another port.
+For an optional local web preview, run this from the website folder:
 
 ```sh
-npm run build  # Generate the website in public/
-npm run dev    # Build and run with server watching
-npm test       # Validate pages, assets, form persistence, errors, and database migration
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Editing
+Then visit http://localhost:8000. This serves the existing files; it does not build or run the application. Python is not needed when opening the HTML directly or publishing to static hosting.
 
-- `scripts/data.js`: research pillars, people, resource links, and editorial articles.
-- `scripts/build.js`: shared navigation, footer, metadata, scientific vectors, and page templates.
-- `public/style.css`: responsive visual system and reduced-motion support.
-- `public/script.js`: navigation, site search, library filters, and collaboration form.
-- `server.js`: static site serving and validated collaboration API.
+## Publish
 
-Run `npm run build` after editing content or templates. CSS and browser JavaScript edits are served directly. The build also updates the root-level HTML, assets, CSS, and JavaScript for compatibility with existing static hosting. Treat those root copies as generated files; edit the sources listed above. Set `SITE_URL` before building if the production domain differs from `https://aanlabs.org`; this controls canonical URLs and the sitemap.
+Upload the HTML pages, `assets/`, `images/`, `robots.txt`, and `sitemap.xml` to any static host. Use no build command. All internal links and application assets are relative, so the pages also work in a hosting subdirectory.
+
+Keep `.local-backup/` outside the public deployment. It preserves the previous local database and an older portfolio file; the new site does not use or read them. Previous generated output and Node tooling were backed up outside the project in `/tmp/aanlabs-before-static` during conversion.
+
+## Edit
+
+- Each `.html` file is a complete, independently editable page. Headers, navigation, content, and footers are present in the document.
+- `assets/site.css`: visual system, layouts, breakpoints, and reduced-motion rules.
+- `assets/site.js`: navigation, search, resource filtering, email preparation, and native canvas artwork.
+- `assets/site-data.js`: the local search index; update its entries when changing page content.
+- `assets/site-fonts.css`: locally hosted Inter and Manrope fonts.
+- `assets/` and `images/`: illustrations, vectors, GIF, photography, team portraits, and font licenses.
+
+There is no generated `public` directory or build command. Changes to HTML, CSS, and JavaScript are immediately usable.
 
 ## Pages
 
-Home, About, Our work, Resources, Our people, three individual profiles, Insights, three editorial perspectives, Collaborate, Privacy, Visual credits, and a real 404 page. Original profile URLs remain supported. Search uses a locally generated index; resource search and category filters work without third-party services.
+Home; About; Research; People; three individual profiles; Resources; Insights; three editorial perspectives; Collaborate; Privacy; Visual credits; and a 404 page. The original profile URLs are retained. `contact.html` and `programs.html` continue to the current pages through static redirects.
 
-## Collaboration requests
+## Collaboration form
 
-The form saves valid requests to `submissions.db` on the server. It does not send email. The database is outside the publicly served directory. Set `SUBMISSIONS_DB` to use a different path. Existing submission tables migrate automatically while retaining their records. Back up the database before production updates and use a persistent volume for hosted deployment.
+The form validates the visitor’s details and prepares an email addressed to `EAnguko@kemri.go.ke`, the contact supplied with the original site. Visitors can open that draft in their email app, copy it, or download it as a text file. **Nothing is sent automatically, submitted to a backend, or stored in browser storage.** The visitor reviews and sends the email themselves.
 
-An authorized operator can review saved requests locally using:
+To change the contact address, update the email links in the HTML pages and the draft destination in `assets/site.js`.
 
-```sh
-sqlite3 submissions.db 'SELECT id, name, email, type, organization, timestamp FROM submissions ORDER BY id DESC;'
-```
+## Visuals
 
-The form validates input, requires privacy consent, applies a per-address rate limit, and handles database and network errors. Rate limiting is process-local; multi-instance hosting should use a shared limit store. The server does not trust forwarded IP headers by default; configure an exact trusted reverse proxy if required by your host.
+The scientific experience uses a native Canvas API renderer, with original DNA, AI-network, and connected-globe scenes. It pauses offscreen and when the browser tab is hidden. Visitors can pause it manually; reduced-motion preferences are respected. A self-contained SVG provides a fallback.
 
-## Assets and publication
+Storyset by Freepik illustrations, SVG Repo vectors, an original molecule GIF, and Unsplash photography are stored locally. The site links to BioRender as a scientific visualization resource; no proprietary BioRender figures are republished. Licensed figures can be added with their required citations. See `ASSET-CREDITS.md` and `credits.html`.
 
-Illustrations are from Storyset by Freepik; photography is from Unsplash; the DNA vector is from SVG Repo. The original site supplied team photos and organization logos. Sources and attribution are provided in `/credits.html` and `ASSET-CREDITS.md`. Fonts are hosted locally. Scientific hero artwork and diagrams were created for this site.
+## Checks
 
-BioRender is linked in the visualization resource library. No proprietary BioRender figures have been copied. Licensed exported figures can replace the original diagrams when supplied with the required publication citation.
+`python3 -m unittest discover -s tests` checks local HTML links, anchors, assets, and the absence of runtime or build dependencies using only the Python standard library. Browser verification additionally covers local-file use, static hosting, mobile layouts, keyboard controls, scientific scenes, resource filters, email preparation, and reduced motion.
 
-The site retains the original organizational identity, research themes, team, and collaboration network. Review institutional relationships and editorial content before public release. A production host should use HTTPS, a persistent database volume, and appropriate operator access to submitted requests.
-
-## Verification
-
-The rebuild was checked in Chrome at 1440px, 768px, 390px, and 320px across 15 content pages (60 layouts), including local images, fonts, and horizontal overflow. Browser interaction checks cover mobile navigation, global search and keyboard dismissal, resource filters and empty states, form persistence and offline recovery, FAQs, and reduced-motion preferences. The automated axe-core WCAG A/AA scan reported no violations on the 15 content pages; automated checks do not establish full accessibility conformance.
-
-`tests/browser_check.py` contains these optional browser checks and requires Python Playwright and Google Chrome. Run against a server configured with a temporary `SUBMISSIONS_DB`, since the form checks intentionally save a test request. The script writes screenshots and its report to `/tmp/aanlabs-review`. If `/tmp/aanlabs-axe.min.js` is present, it also performs the accessibility scan.
+Canonical URLs and the sitemap currently use `https://aanlabs.org`. Update those if deploying on a different domain. Configure the host’s 404 document as `404.html`.
